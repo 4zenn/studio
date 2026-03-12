@@ -1,10 +1,11 @@
 
 import { getWeatherData } from '@/lib/weather-service';
 import { WeatherIcon } from '@/components/WeatherIcon';
-import { ChevronLeft, MapPin, Wind, Droplets, Sun, CloudRain, ShieldCheck, Thermometer } from 'lucide-react';
+import { ChevronLeft, MapPin, Wind, Droplets, Sun, CloudRain, ShieldCheck, Thermometer, TrendingUp } from 'lucide-react';
 import Link from 'next/link';
 import { format, parseISO } from 'date-fns';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { HourlyTempChart } from '@/components/HourlyTempChart';
 
 export default async function DayDetailPage({
   params,
@@ -66,6 +67,19 @@ export default async function DayDetailPage({
               </div>
             </div>
           </div>
+
+          {/* Hourly Trend Chart */}
+          <Card className="border-none shadow-sm bg-white overflow-hidden">
+            <CardHeader>
+              <CardTitle className="text-lg font-headline flex items-center gap-2">
+                <TrendingUp className="h-5 w-5 text-primary" />
+                Temperature Trend
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <HourlyTempChart data={day.hourlyForecast} />
+            </CardContent>
+          </Card>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Card className="border-none shadow-sm bg-white">

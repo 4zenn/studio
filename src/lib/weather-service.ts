@@ -1,5 +1,10 @@
 
-import { addDays, format } from 'date-fns';
+import { addDays, format, setHours } from 'date-fns';
+
+export interface HourlyForecast {
+  time: string;
+  temp: number;
+}
 
 export interface WeatherDay {
   date: string;
@@ -11,6 +16,7 @@ export interface WeatherDay {
   windSpeed: number;
   uvIndex: number;
   description: string;
+  hourlyForecast: HourlyForecast[];
 }
 
 export interface WeatherData {
@@ -45,6 +51,18 @@ export async function getWeatherData(city: string = 'San Francisco', country: st
   const forecast: WeatherDay[] = Array.from({ length: 7 }).map((_, i) => {
     const condition = CONDITION_POOL[Math.floor(Math.random() * CONDITION_POOL.length)];
     const baseTemp = 60 + Math.random() * 20;
+    
+    // Generate 24 hours of data starting from 6am
+    const hourlyForecast: HourlyForecast[] = Array.from({ length: 12 }).map((_, h) => {
+      const hour = 6 + h;
+      // Simple bell curve for temp: peak at 2pm (14:00)
+      const offset = -Math.pow(hour - 14, 2) / 8;
+      return {
+        time: format(setHours(new Date(), hour), 'h a'),
+        temp: Math.round(baseTemp + offset)
+      };
+    });
+
     return {
       date: format(addDays(new Date(), i), 'yyyy-MM-dd'),
       highTemp: Math.round(baseTemp + 5),
@@ -54,7 +72,8 @@ export async function getWeatherData(city: string = 'San Francisco', country: st
       humidity: 40 + Math.floor(Math.random() * 40),
       windSpeed: 5 + Math.floor(Math.random() * 15),
       uvIndex: Math.floor(Math.random() * 11),
-      description: DESCRIPTIONS[condition] || 'Variable conditions expected.'
+      description: DESCRIPTIONS[condition] || 'Variable conditions expected.',
+      hourlyForecast
     };
   });
 

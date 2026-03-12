@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "sunny",
+      "description": "Sunny sky with few clouds",
+      "imageUrl": "https://picsum.photos/seed/sunny/1200/800",
+      "imageHint": "sunny sky"
+    },
+    {
+      "id": "cloudy",
+      "description": "Overcast sky with thick clouds",
+      "imageUrl": "https://picsum.photos/seed/cloudy/1200/800",
+      "imageHint": "cloudy sky"
+    },
+    {
+      "id": "rainy",
+      "description": "Raindrops on a window or rainy street",
+      "imageUrl": "https://picsum.photos/seed/rainy/1200/800",
+      "imageHint": "rain weather"
+    }
+  ]
+}

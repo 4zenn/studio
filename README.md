@@ -7,7 +7,7 @@ A modern, AI-powered weather forecasting application built with Next.js, Genkit,
 - **Real-time Weather Hero**: Get an instant snapshot of current conditions, temperature, wind speed, humidity, and UV index.
 - **7-Day Forecast**: A clean grid view of the upcoming week's weather, including high/low temperatures and precipitation chances.
 - **AI Weather Insights**: Powered by Genkit and Gemini, providing a natural language summary of weekly trends and notable weather events.
-- **City Search**: Easily look up weather for any city worldwide.
+- **City Search & Auto-Location**: Detects your location automatically or lets you search for any city worldwide.
 - **Detailed Day View**: Deep dive into specific atmospheric conditions for any day in the forecast.
 - **Responsive Design**: Beautifully crafted with Shadcn UI and Tailwind CSS, fully optimized for both desktop and mobile.
 
@@ -28,19 +28,27 @@ A modern, AI-powered weather forecasting application built with Next.js, Genkit,
    ```
 
 2. **Set up environment variables**:
-   Create a `.env` file and add your `GOOGLE_GENAI_API_KEY` (or your specific provider key for Genkit).
+   Create a `.env` file and add your `GOOGLE_GENAI_API_KEY`.
 
 3. **Run the development server**:
    ```bash
    npm run dev
    ```
 
-4. **Explore the AI**:
-   The weather insights are generated via Genkit flows located in `src/ai/flows/`.
+## Production Deployment
 
-## Project Structure
+This app is optimized for web production. For the best experience, we recommend deploying to **Firebase App Hosting**.
 
-- `src/app`: Next.js pages and layouts.
-- `src/components`: Reusable UI components including Shadcn primitives.
-- `src/ai`: Genkit configuration and AI flows for weather summaries.
-- `src/lib`: Utility functions and mock weather services.
+### Deploying to Firebase App Hosting
+
+1. **Initialize Firebase**:
+   ```bash
+   firebase init apphosting
+   ```
+2. **Configure Environment Secrets**:
+   Ensure your `GOOGLE_GENAI_API_KEY` is added to the Secret Manager in the Google Cloud Console and referenced in your Firebase App Hosting configuration.
+3. **Deploy**:
+   Push your code to your connected GitHub repository, and Firebase will automatically build and deploy your app.
+
+---
+*Note: This is a Next.js web application and is not intended for deployment on Expo.dev (React Native).*
